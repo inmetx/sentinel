@@ -1,0 +1,30 @@
+[Unit]
+Description=Silver Sentry Monitor - Multi Fund Premium Alert System
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/sentinel
+ExecStart=/usr/bin/python3 sentinel.py -c config.json
+Restart=always
+RestartSec=10
+
+# Environment
+Environment=PYTHONUNBUFFERED=1
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sentinel
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,82 @@
+{
+  "funds": [
+    {
+      "code": "161226",
+      "name": "白银基金",
+      "threshold_high": 15.0,
+      "threshold_low": -5.0,
+      "enabled": true
+    },
+    {
+      "code": "159934",
+      "name": "黄金ETF",
+      "threshold_high": 5.0,
+      "threshold_low": -3.0,
+      "enabled": true
+    },
+    {
+      "code": "159867",
+      "name": "证券ETF",
+      "threshold_high": 10.0,
+      "threshold_low": -5.0,
+      "enabled": true
+    },
+    {
+      "code": "512880",
+      "name": "光伏ETF",
+      "threshold_high": 12.0,
+      "threshold_low": -8.0,
+      "enabled": false
+    },
+    {
+      "code": "512690",
+      "name": "消费ETF",
+      "threshold_high": 10.0,
+      "threshold_low": -5.0,
+      "enabled": false
+    },
+    {
+      "code": "159825",
+      "name": "农业ETF",
+      "threshold_high": 10.0,
+      "threshold_low": -5.0,
+      "enabled": false
+    },
+    {
+      "code": "513050",
+      "name": "中证500ETF",
+      "threshold_high": 8.0,
+      "threshold_low": -5.0,
+      "enabled": false
+    }
+  ],
+  "notification": {
+    "telegram": {
+      "enabled": true,
+      "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+      "chat_id": "YOUR_CHAT_ID"
+    },
+    "webhook": {
+      "enabled": false,
+      "url": "https://your-webhook-url.com/notify"
+    },
+    "cooldown_seconds": 300
+  },
+  "monitoring": {
+    "interval_trading": 120,
+    "interval_idle": 3600,
+    "jitter_percent": 10
+  },
+  "data_source": {
+    "provider": "eastmoney",
+    "backup_provider": "sina"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "sentinel.log"
+  },
+  "database": {
+    "enabled": true,
+    "path": "data/sentinel.db"
+  }
+}
